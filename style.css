@@ -1,0 +1,127 @@
+:root {
+    --color-principal: #111;
+    --color-secundario: #ff4d6d;
+    --color-fondo: #f8f9fa;
+    --color-texto: #333;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--color-fondo);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.logo {
+    font-family: 'Rock Salt', cursive;
+    font-size: 28px;
+}
+
+nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 12px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-secundario);
+}
+
+/* GRID */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    padding: 40px;
+    gap: 25px;
+}
+
+/* TARJETAS */
+.producto {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.producto:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.producto h3 {
+    margin-top: 10px;
+}
+
+.producto p {
+    color: var(--color-secundario);
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+/* BOTÓN */
+button {
+    background: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #e63950;
+    transform: scale(1.05);
+}
+
+/* NOTIFICACIÓN */
+#notificacion {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #28a745;
+    color: white;
+    padding: 12px 18px;
+    display: none;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: var(--color-principal);
+    color: white;
+    margin-top: 20px;
+}

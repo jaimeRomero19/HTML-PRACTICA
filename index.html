@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Tienda de Poleras</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Rock+Salt&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<style>
+:root {
+    --color-principal: #111;
+    --color-secundario: #ff4d6d;
+    --color-fondo: #f8f9fa;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--color-fondo);
+}
+
+/* HEADER */
+header {
+    background: linear-gradient(135deg, #111, #333);
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+.logo {
+    font-family: 'Rock Salt', cursive;
+}
+
+/* NAV */
+nav ul {
+    list-style: none;
+    margin-top: 10px;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 10px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+/* GRID */
+.productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    padding: 30px;
+    gap: 20px;
+}
+
+/* TARJETAS */
+.producto {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.producto img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.producto p {
+    color: var(--color-secundario);
+    font-weight: bold;
+}
+
+/* BOTÓN */
+button {
+    background: var(--color-secundario);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+/* NOTIFICACIÓN */
+#notificacion {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: green;
+    color: white;
+    padding: 10px;
+    display: none;
+    border-radius: 5px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: var(--color-principal);
+    color: white;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+    <h1 class="logo">Poleras Style</h1>
+    <nav>
+        <ul>
+            <li><a href="#"><i class="fa fa-home"></i> Inicio</a></li>
+            <li><a href="#"><i class="fa fa-shirt"></i> Productos</a></li>
+            <li><a href="#"><i class="fa fa-cart-shopping"></i> Carrito (<span id="contador">0</span>)</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+<section class="productos">
+
+<article class="producto">
+<img src="https://via.placeholder.com/200">
+<h3>Polera Negra</h3>
+<p>$9.990</p>
+<button onclick="agregarCarrito('Polera Negra')">Comprar</button>
+</article>
+
+<article class="producto">
+<img src="https://via.placeholder.com/200">
+<h3>Polera Blanca</h3>
+<p>$8.990</p>
+<button onclick="agregarCarrito('Polera Blanca')">Comprar</button>
+</article>
+
+<article class="producto">
+<img src="https://via.placeholder.com/200">
+<h3>Polera Estampada</h3>
+<p>$12.990</p>
+<button onclick="agregarCarrito('Polera Estampada')">Comprar</button>
+</article>
+
+</section>
+</main>
+
+<div id="notificacion"></div>
+
+<footer>
+<p>© 2026 Tienda de Poleras</p>
+</footer>
+
+<script>
+let contador = 0;
+
+const contadorElemento = document.getElementById("contador");
+const notificacion = document.getElementById("notificacion");
+
+function agregarCarrito(producto) {
+    contador++;
+    contadorElemento.textContent = contador;
+
+    notificacion.textContent = producto + " agregado al carrito 🛒";
+    notificacion.style.display = "block";
+
+    setTimeout(() => {
+        notificacion.style.display = "none";
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
